@@ -65,6 +65,10 @@ watch(
         // 处理每个数据系列
         for (let i = 1; i < newData.dimensions.length; i++) {
           const itemSeries = cloneDeep(seriesItem)
+          // 保持原有的barWidth设置
+          if (props.chartConfig.option.series && props.chartConfig.option.series[i-1] && props.chartConfig.option.series[i-1].barWidth) {
+            itemSeries.barWidth = props.chartConfig.option.series[i-1].barWidth
+          }
 
           // 将数据转换为支持单个颜色的格式
           const seriesData = newData.source.map((item: any) => {
